@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bpamduwk6a6d"]
+
+[ext_resource type="PackedScene" uid="uid://crq2uss1txp2a" path="res://entities/minotaur2d/minotaur2d.tscn" id="1_ryjsw"]
+
+[node name="Testing" type="TileMapLayer" unique_id=60485230]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2087271490]
+offset = Vector2(320, 180)
+
+[node name="Minotaur2d" parent="." unique_id=1660499023 instance=ExtResource("1_ryjsw")]
+position = Vector2(327, 186)

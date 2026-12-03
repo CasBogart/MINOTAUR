@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://crq2uss1txp2a"]
+
+[ext_resource type="Script" uid="uid://cxafk0jw3pw07" path="res://entities/minotaur2d/minotaur2d.gd" id="1_xrbpg"]
+[ext_resource type="Texture2D" uid="uid://dctxrnlectnb0" path="res://icon.svg" id="2_36kvi"]
+[ext_resource type="Script" uid="uid://cvon6pg6hu856" path="res://assets/stateMachine/stateMachine.gd" id="3_43ljb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5f4xl"]
+
+[node name="Minotaur2d" type="CharacterBody2D" unique_id=1660499023]
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("1_xrbpg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1266338526]
+shape = SubResource("RectangleShape2D_5f4xl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1264847782]
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_36kvi")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=561066610]
+collision_mask = 5
+
+[node name="StateMachine" type="Node" parent="." unique_id=1453446065]
+script = ExtResource("3_43ljb")
+metadata/_custom_type_script = "uid://cvon6pg6hu856"
