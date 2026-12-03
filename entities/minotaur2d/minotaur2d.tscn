@@ -6,6 +6,8 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5f4xl"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_xrbpg"]
+
 [node name="Minotaur2d" type="CharacterBody2D" unique_id=1660499023]
 collision_layer = 8
 collision_mask = 4
@@ -21,6 +23,18 @@ texture = ExtResource("2_36kvi")
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=561066610]
 collision_mask = 5
 
+[node name="RayCastUpdateTimer" type="Timer" parent="." unique_id=1336558803]
+wait_time = 0.5
+autostart = true
+
 [node name="StateMachine" type="Node" parent="." unique_id=1453446065]
 script = ExtResource("3_43ljb")
 metadata/_custom_type_script = "uid://cvon6pg6hu856"
+
+[node name="SearchArea" type="Area2D" parent="." unique_id=1908561998]
+scale = Vector2(15, 15)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SearchArea" unique_id=723936837]
+shape = SubResource("CircleShape2D_xrbpg")
+
+[connection signal="timeout" from="RayCastUpdateTimer" to="." method="_on_ray_cast_update_timer_timeout"]

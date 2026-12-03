@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Global="*uid://baufy3nf7tvkj"
 DialogueManager="*uid://c3rodes2l3gxb"
+SignalBus="*uid://dlq7ikf60ys2k"
 
 [debug]
 
