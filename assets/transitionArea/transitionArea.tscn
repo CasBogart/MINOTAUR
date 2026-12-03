@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://d3posnseiv0in"]
+
+[ext_resource type="Script" uid="uid://2w0d33aua3oi" path="res://assets/transitionArea/transition_area.gd" id="1_r76qk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_odqma"]
+
+[node name="TransitionArea" type="Area2D" unique_id=1979792041]
+script = ExtResource("1_r76qk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=202351226]
+shape = SubResource("RectangleShape2D_odqma")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
