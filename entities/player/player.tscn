@@ -26,6 +26,7 @@ script = ExtResource("1_8fjmc")
 shape = SubResource("RectangleShape2D_bls4j")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=646513612]
+y_sort_enabled = true
 scale = Vector2(0.15, 0.15)
 texture = ExtResource("1_abrql")
 

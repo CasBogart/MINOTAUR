@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cxafk0jw3pw07" path="res://entities/minotaur2d/minotaur2d.gd" id="1_xrbpg"]
 [ext_resource type="Texture2D" uid="uid://dctxrnlectnb0" path="res://icon.svg" id="2_36kvi"]
 [ext_resource type="Script" uid="uid://cvon6pg6hu856" path="res://assets/stateMachine/stateMachine.gd" id="3_43ljb"]
+[ext_resource type="Script" uid="uid://c0gctnt3iqyt1" path="res://assets/stateMachine/mino2dStates/mino2dIdle.gd" id="4_36kvi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5f4xl"]
 
@@ -27,14 +28,21 @@ collision_mask = 5
 wait_time = 0.5
 autostart = true
 
-[node name="StateMachine" type="Node" parent="." unique_id=1453446065]
+[node name="StateMachine" type="Node" parent="." unique_id=1453446065 node_paths=PackedStringArray("INITIAL_STATE")]
 script = ExtResource("3_43ljb")
+INITIAL_STATE = NodePath("Mino2DIdle")
 metadata/_custom_type_script = "uid://cvon6pg6hu856"
 
+[node name="Mino2DIdle" type="Node" parent="StateMachine" unique_id=2024599145]
+script = ExtResource("4_36kvi")
+metadata/_custom_type_script = "uid://c0gctnt3iqyt1"
+
 [node name="SearchArea" type="Area2D" parent="." unique_id=1908561998]
-scale = Vector2(15, 15)
+scale = Vector2(12.5, 12.5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SearchArea" unique_id=723936837]
 shape = SubResource("CircleShape2D_xrbpg")
 
 [connection signal="timeout" from="RayCastUpdateTimer" to="." method="_on_ray_cast_update_timer_timeout"]
+[connection signal="body_entered" from="SearchArea" to="." method="_on_search_area_body_entered"]
+[connection signal="body_exited" from="SearchArea" to="." method="_on_search_area_body_exited"]
