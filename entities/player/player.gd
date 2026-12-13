@@ -2,6 +2,7 @@ class_name Player extends CharacterBody2D
 
 @onready var stateMachine: StateMachine = $StateMachine # locate state machine
 @onready var lantern: PointLight2D = $Lantern
+var is_running: bool = false
 
 func _ready() -> void:
 	# add to global group so that other nodes can identify

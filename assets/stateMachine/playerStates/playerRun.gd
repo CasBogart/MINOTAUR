@@ -6,10 +6,10 @@ class_name PlayerRun extends State
 @export var run_speed : float # run speed
 
 func enter():
-	pass
+	parent.is_running = true
 
 func exit():
-	pass
+	parent.is_running = false
 
 func process_input(_event: InputEvent) -> State:
 	return null

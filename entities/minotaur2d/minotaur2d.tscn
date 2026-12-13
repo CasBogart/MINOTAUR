@@ -4,15 +4,22 @@
 [ext_resource type="Texture2D" uid="uid://dctxrnlectnb0" path="res://icon.svg" id="2_36kvi"]
 [ext_resource type="Script" uid="uid://cvon6pg6hu856" path="res://assets/stateMachine/stateMachine.gd" id="3_43ljb"]
 [ext_resource type="Script" uid="uid://c0gctnt3iqyt1" path="res://assets/stateMachine/mino2dStates/mino2dIdle.gd" id="4_36kvi"]
+[ext_resource type="Script" uid="uid://2qtsxj5jrcaw" path="res://assets/stateMachine/mino2dStates/mino2dHunt.gd" id="5_43ljb"]
+[ext_resource type="Script" uid="uid://dq70jyj15vi3j" path="res://assets/stateMachine/mino2dStates/mino2dWander.gd" id="6_5f4xl"]
+[ext_resource type="Script" uid="uid://cppi23jyie1mn" path="res://assets/stateMachine/mino2dStates/mino2dSearch.gd" id="7_h2j13"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5f4xl"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xrbpg"]
 
-[node name="Minotaur2d" type="CharacterBody2D" unique_id=1660499023]
+[node name="Minotaur2d" type="CharacterBody2D" unique_id=1660499023 node_paths=PackedStringArray("idle_state", "hunt_state", "wander_state", "search_state")]
 collision_layer = 8
 collision_mask = 4
 script = ExtResource("1_xrbpg")
+idle_state = NodePath("StateMachine/Mino2DIdle")
+hunt_state = NodePath("StateMachine/Mino2DHunt")
+wander_state = NodePath("StateMachine/Mino2DWander")
+search_state = NodePath("StateMachine/Mino2DSearch")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1266338526]
 shape = SubResource("RectangleShape2D_5f4xl")
@@ -33,9 +40,34 @@ script = ExtResource("3_43ljb")
 INITIAL_STATE = NodePath("Mino2DIdle")
 metadata/_custom_type_script = "uid://cvon6pg6hu856"
 
-[node name="Mino2DIdle" type="Node" parent="StateMachine" unique_id=2024599145]
+[node name="Mino2DIdle" type="Node" parent="StateMachine" unique_id=2024599145 node_paths=PackedStringArray("hunt_state", "wander_state")]
 script = ExtResource("4_36kvi")
+hunt_state = NodePath("../Mino2DHunt")
+wander_state = NodePath("../Mino2DWander")
 metadata/_custom_type_script = "uid://c0gctnt3iqyt1"
+
+[node name="Timer" type="Timer" parent="StateMachine/Mino2DIdle" unique_id=425452387]
+
+[node name="Mino2DHunt" type="Node" parent="StateMachine" unique_id=551543374 node_paths=PackedStringArray("idle_state", "wander_state")]
+script = ExtResource("5_43ljb")
+idle_state = NodePath("../Mino2DIdle")
+wander_state = NodePath("../Mino2DWander")
+run_speed = 5000
+metadata/_custom_type_script = "uid://2qtsxj5jrcaw"
+
+[node name="Mino2DWander" type="Node" parent="StateMachine" unique_id=1553888402 node_paths=PackedStringArray("idle_state", "hunt_state")]
+script = ExtResource("6_5f4xl")
+idle_state = NodePath("../Mino2DIdle")
+hunt_state = NodePath("../Mino2DHunt")
+walk_speed = 1750
+metadata/_custom_type_script = "uid://dq70jyj15vi3j"
+
+[node name="Mino2DSearch" type="Node" parent="StateMachine" unique_id=205409812 node_paths=PackedStringArray("idle_state", "hunt_state")]
+script = ExtResource("7_h2j13")
+idle_state = NodePath("../Mino2DIdle")
+hunt_state = NodePath("../Mino2DHunt")
+search_speed = 3000
+metadata/_custom_type_script = "uid://cppi23jyie1mn"
 
 [node name="SearchArea" type="Area2D" parent="." unique_id=1908561998]
 scale = Vector2(12.5, 12.5)
@@ -43,6 +75,13 @@ scale = Vector2(12.5, 12.5)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SearchArea" unique_id=723936837]
 shape = SubResource("CircleShape2D_xrbpg")
 
+[node name="wallCollider" type="RayCast2D" parent="." unique_id=423435259]
+collision_mask = 4
+
+[node name="AggroTimer" type="Timer" parent="." unique_id=780372359]
+
 [connection signal="timeout" from="RayCastUpdateTimer" to="." method="_on_ray_cast_update_timer_timeout"]
+[connection signal="timeout" from="StateMachine/Mino2DIdle/Timer" to="." method="_on_timer_timeout"]
 [connection signal="body_entered" from="SearchArea" to="." method="_on_search_area_body_entered"]
 [connection signal="body_exited" from="SearchArea" to="." method="_on_search_area_body_exited"]
+[connection signal="timeout" from="AggroTimer" to="." method="_on_aggro_timer_timeout"]
