@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://cp3k4xysihlr1"]
+
+[ext_resource type="Script" uid="uid://b7c6a88ui7e7" path="res://entities/mino3d/mino_3d.gd" id="1_g3fas"]
+[ext_resource type="Script" uid="uid://cvon6pg6hu856" path="res://assets/stateMachine/stateMachine.gd" id="2_xa8k0"]
+[ext_resource type="Script" uid="uid://8k7prgudngth" path="res://assets/stateMachine/mino3dStates/mino3dIdle.gd" id="3_d0nav"]
+[ext_resource type="Script" uid="uid://bcjl6lw1si5uu" path="res://assets/stateMachine/mino3dStates/mino3DHunt.gd" id="3_o4oh4"]
+[ext_resource type="Script" uid="uid://bo8eksucr3tpm" path="res://assets/stateMachine/mino3dStates/mino3DSearch.gd" id="5_ltxv4"]
+[ext_resource type="Script" uid="uid://7b7op6bpoulb" path="res://assets/stateMachine/mino3dStates/mino3DWander.gd" id="6_04ibs"]
+[ext_resource type="Texture2D" uid="uid://bgp08neno3enf" path="res://sprites/candles.png" id="7_kl0m1"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8ljlp"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_o4oh4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m8bbg"]
+atlas = ExtResource("7_kl0m1")
+region = Rect2(0, 0, 7, 7)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ll3sk"]
+atlas = ExtResource("7_kl0m1")
+region = Rect2(7, 0, 7, 7)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_css6p"]
+atlas = ExtResource("7_kl0m1")
+region = Rect2(14, 0, 7, 7)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k0ubh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m8bbg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ll3sk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_css6p")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Mino3d" type="CharacterBody3D" unique_id=1734985706 node_paths=PackedStringArray("idle_state", "hunt_state", "wander_state", "search_state")]
+script = ExtResource("1_g3fas")
+idle_state = NodePath("StateMachine/Mino3DIdle")
+hunt_state = NodePath("StateMachine/Mino3DHunt")
+wander_state = NodePath("StateMachine/Mino3DWander")
+search_state = NodePath("StateMachine/Mino3DSearch")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1539515035]
+shape = SubResource("CapsuleShape3D_8ljlp")
+
+[node name="StateMachine" type="Node" parent="." unique_id=581560876 node_paths=PackedStringArray("INITIAL_STATE")]
+script = ExtResource("2_xa8k0")
+INITIAL_STATE = NodePath("Mino3DIdle")
+metadata/_custom_type_script = "uid://cvon6pg6hu856"
+
+[node name="Mino3DHunt" type="Node" parent="StateMachine" unique_id=63609210 node_paths=PackedStringArray("idle_state")]
+script = ExtResource("3_o4oh4")
+idle_state = NodePath("../Mino3DIdle")
+run_speed = 400
+metadata/_custom_type_script = "uid://bcjl6lw1si5uu"
+
+[node name="Mino3DIdle" type="Node" parent="StateMachine" unique_id=1491358234]
+script = ExtResource("3_d0nav")
+metadata/_custom_type_script = "uid://8k7prgudngth"
+
+[node name="IdleTimer" type="Timer" parent="StateMachine/Mino3DIdle" unique_id=1296984116]
+
+[node name="Mino3DSearch" type="Node" parent="StateMachine" unique_id=517640998 node_paths=PackedStringArray("idle_state", "hunt_state")]
+script = ExtResource("5_ltxv4")
+idle_state = NodePath("../Mino3DIdle")
+hunt_state = NodePath("../Mino3DHunt")
+search_speed = 250
+metadata/_custom_type_script = "uid://bo8eksucr3tpm"
+
+[node name="Mino3DWander" type="Node" parent="StateMachine" unique_id=1149297490 node_paths=PackedStringArray("idle_state", "hunt_state")]
+script = ExtResource("6_04ibs")
+idle_state = NodePath("../Mino3DIdle")
+hunt_state = NodePath("../Mino3DHunt")
+walk_speed = 250
+metadata/_custom_type_script = "uid://7b7op6bpoulb"
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=1314310277]
+
+[node name="Timer" type="Timer" parent="RayCast3D" unique_id=1156001154]
+wait_time = 0.5
+autostart = true
+
+[node name="AggroTimer" type="Timer" parent="." unique_id=781032242]
+
+[node name="SearchArea" type="Area3D" parent="." unique_id=1154640047]
+transform = Transform3D(25, 0, 0, 0, 25, 0, 0, 0, 25, 0, 0, 0)
+collision_layer = 256
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SearchArea" unique_id=647317278]
+shape = SubResource("SphereShape3D_o4oh4")
+
+[node name="wall_collider" type="RayCast3D" parent="." unique_id=820371325]
+collision_mask = 4
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=244183132]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+billboard = 1
+sprite_frames = SubResource("SpriteFrames_k0ubh")
+autoplay = "default"
+
+[connection signal="timeout" from="StateMachine/Mino3DIdle/IdleTimer" to="." method="_on_idle_timer_timeout"]
+[connection signal="timeout" from="RayCast3D/Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="AggroTimer" to="." method="_on_aggro_timer_timeout"]
+[connection signal="body_entered" from="SearchArea" to="." method="_on_search_area_body_entered"]
+[connection signal="body_exited" from="SearchArea" to="." method="_on_search_area_body_exited"]

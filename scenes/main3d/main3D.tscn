@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://oxfujs3pa1di"]
 
 [ext_resource type="PackedScene" uid="uid://36myjymqjgf2" path="res://entities/player3D/Player3D.tscn" id="1_18myy"]
+[ext_resource type="PackedScene" uid="uid://cp3k4xysihlr1" path="res://entities/mino3d/mino3D.tscn" id="2_lo61m"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_6nc14"]
 
@@ -23,3 +24,6 @@ shape = SubResource("WorldBoundaryShape3D_6nc14")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D" unique_id=349295630]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
 mesh = SubResource("PlaneMesh_lo61m")
+
+[node name="Mino3d" parent="." unique_id=1734985706 instance=ExtResource("2_lo61m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.596261, 1, -5.1677017)

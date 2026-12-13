@@ -18,7 +18,11 @@ func process_physics(_delta):
 	var current_speed = walk_speed
 	
 	if Input.is_action_pressed("run"):
+		parent.is_running = true
 		current_speed = run_speed
+	else:
+		parent.is_running = false
+		current_speed = walk_speed
 	
 	var input_dir = Input.get_vector("move_left", "move_right", "move_up", "move_down").normalized()
 	var direction = (parent.transform.basis * Vector3(input_dir.x, 0, input_dir.y))

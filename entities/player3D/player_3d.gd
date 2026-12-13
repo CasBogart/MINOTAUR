@@ -5,9 +5,11 @@ class_name Player3D extends CharacterBody3D
 @onready var camera: Camera3D = $Camera3D
 
 var look_dir: Vector2
+var is_running: bool
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	self.add_to_group("player")
 	stateMachine.init(self)
 
 func _unhandled_input(event: InputEvent) -> void:

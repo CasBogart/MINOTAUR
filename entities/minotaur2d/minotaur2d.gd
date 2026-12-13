@@ -12,7 +12,7 @@ class_name Minotaur2D extends CharacterBody2D
 @onready var search_area: Area2D = $SearchArea
 @onready var aggro_timer: Timer = $AggroTimer
 
-var lantern_state: bool = false
+var lantern_state: bool
 var has_target: bool = false
 
 func _ready():
@@ -32,7 +32,7 @@ func _process(delta: float) -> void:
 	if get_tree().get_first_node_in_group("player").is_running:
 		stateMachine.change_state(search_state)
 	elif raycast2d.get_collider() is Player and lantern_state:
-		aggro_timer.start(5)
+		aggro_timer.start(3)
 
 func _on_ray_cast_update_timer_timeout() -> void:
 	raycast2d.target_position = get_tree().get_first_node_in_group("player").position - self.position
