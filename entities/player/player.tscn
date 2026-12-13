@@ -60,3 +60,6 @@ IdleState = NodePath("../PlayerIdle")
 WalkState = NodePath("../PlayerWalk")
 run_speed = 7500.0
 metadata/_custom_type_script = "uid://bhf3rids4ql2i"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=46267063]
+zoom = Vector2(2, 2)

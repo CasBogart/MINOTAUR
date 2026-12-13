@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://36myjymqjgf2"]
+
+[ext_resource type="Script" uid="uid://b4sg2g1xxdnvu" path="res://entities/player3D/player_3d.gd" id="1_1aqfw"]
+[ext_resource type="Script" uid="uid://cvon6pg6hu856" path="res://assets/stateMachine/stateMachine.gd" id="1_03h8a"]
+[ext_resource type="Script" uid="uid://cp11gk002mcsv" path="res://assets/stateMachine/player3dStates/player3dIdle.gd" id="3_s5bsu"]
+[ext_resource type="Script" uid="uid://dupnbwd6nv0sp" path="res://assets/stateMachine/player3dStates/player3dWalk.gd" id="4_p2gr0"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1aqfw"]
+
+[node name="Player3d" type="CharacterBody3D" unique_id=1587882844]
+script = ExtResource("1_1aqfw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1434637892]
+shape = SubResource("CapsuleShape3D_1aqfw")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1624233514 node_paths=PackedStringArray("INITIAL_STATE")]
+script = ExtResource("1_03h8a")
+INITIAL_STATE = NodePath("Player3DIdle")
+metadata/_custom_type_script = "uid://cvon6pg6hu856"
+
+[node name="Player3DIdle" type="Node" parent="StateMachine" unique_id=1936720362 node_paths=PackedStringArray("walk_state")]
+script = ExtResource("3_s5bsu")
+walk_state = NodePath("../Player3DWalk")
+metadata/_custom_type_script = "uid://cp11gk002mcsv"
+
+[node name="Player3DWalk" type="Node" parent="StateMachine" unique_id=1712993757 node_paths=PackedStringArray("idle_state")]
+script = ExtResource("4_p2gr0")
+idle_state = NodePath("../Player3DIdle")
+walk_speed = 3
+run_speed = 6
+metadata/_custom_type_script = "uid://dupnbwd6nv0sp"
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=248676145]
+light_energy = 10.0
+light_size = 5.0
+shadow_enabled = true
+distance_fade_enabled = true
+omni_range = 25.0
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1139322916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70345765, -0.46778715)

@@ -4,8 +4,9 @@ extends Node
 @onready var char = preload("res://entities/player/player.tscn")
 
 func _ready():
-	await get_tree().current_scene.ready
-	player_inst(Vector2(120, 90))
+	pass
+	#await get_tree().current_scene.ready
+	#player_inst(Vector2(120, 90))
 
 func player_inst(pos: Vector2):
 	# get an instance of the preload
